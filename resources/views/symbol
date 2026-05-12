@@ -1,0 +1,36 @@
+ area  <span class="fa-solid fa-location-dot">
+    clock <span class="fa-regular fa-clock"></span>
+    price  <span class="fa-solid fa-sterling-sign"></span>
+    web <span class="fa-solid fa-globe"></span>
+    Establish <span class="fa-regular fa-calendar-days"></span>
+    type <span class="fa-brands fa-page4"></span>
+    phone <span class="fa-solid fa-phone"></span>
+
+
+<style>
+    .shadow {
+
+      background-color: #fff;
+      /* Background color of the element */
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      /* Grey shadow */
+
+  }
+
+
+  /* Custom styles for image hover effect */
+  .image-container {
+      position: relative;
+      overflow: hidden;
+  }
+
+  .image-container img {
+      transition: transform 0.3s ease-in-out;
+  }
+
+  .image-container:hover img {
+      transform: scale(1.1);
+      /* Adjust the scale factor as needed */
+  }
+
+</style>

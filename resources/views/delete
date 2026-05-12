@@ -1,0 +1,349 @@
+ <!-- Most Search prayagraj Section Begin -->
+    <!-- <section class="most-search spad">
+        <div class="container">
+            <div class="row">
+                
+                <div class="col-lg-12"> -->
+                    <!-- <div class="section-title">
+                        <h2>The Most Searched In Prayagraj</h2>
+                        <p>Travelocity empowers travelers who are giving back on their trips in ways big and small</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="most__search__tab">
+                        <ul class="nav nav-tabs" role="tablist">
+                            <li class="nav-item">
+                                <a class="nav-link active" data-toggle="tab" href="#tabs-1" role="tab">
+                                    <span class="flaticon-039-fork"></span>
+                                    Restaurant
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" data-toggle="tab" href="#tabs-2" role="tab">
+                                    <span class="flaticon-030-kebab"></span>
+                                    Hospital
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" data-toggle="tab" href="#tabs-3" role="tab">
+                                    <span class="flaticon-032-food-truck"></span>
+                                    School
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" data-toggle="tab" href="#tabs-4" role="tab">
+                                    <span class="flaticon-017-croissant"></span>
+                                    Beauty
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" data-toggle="tab" href="#tabs-5" role="tab">
+                                    <span class="flaticon-038-take-away"></span>
+                                    Hotel
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" data-toggle="tab" href="#tabs-6" role="tab">
+                                    <span class="flaticon-031-delivery"></span>
+                                    Shopping
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="tab-content"> -->
+
+                   
+                         <div class="tab-pane active" id="tabs-1" role="tabpanel">
+                            <div class="row">
+                                @foreach($restaurants as $resturant)
+                                <div class="col-lg-4 col-md-6">
+                                    <div class="listing__item">
+                                        <div class="listing__item__pic set-bg"
+                                            data-setbg="{{asset('master/img/listing/')}}/{{$resturant->photo}}">
+                                            <!-- <img src="{{asset('master/img/listing/list_icon-5.png')}}" alt=""> -->
+                                            <div class="listing__item__pic__tag hot_deal">{{$resturant->rating}}</div>
+                                            <!-- <div class="listing__item__pic__btns">
+                                                <a href="#"><span class="icon_zoom-in_alt"></span></a>
+                                                <a href="#"><span class="icon_heart_alt"></span></a>
+                                            </div> -->
+                                        </div>
+                                        <div class="listing__item__text">
+                                            <div class="listing__item__text__inside">
+                                                <h5>{{$resturant->name}}</h5>
+                                                <div class="listing__item__text__rating">
+                                                    <!-- <div class="listing__item__rating__star">
+                                                    {{$resturant->rating}} <span class="icon_star"></span>
+                                                </div> -->
+
+                                                </div>    
+                                                <ul>
+                                                    <li><span class="fa-solid fa-location-dot"></span>{{$resturant->area}}</li>
+                                                    <li><span class="fa-regular fa-clock"></span>Open:{{$resturant->open}} am & close: {{$resturant->close}}pm</li>
+                                                    <li><span class="fa-solid fa-sterling-sign"></span>{{$resturant->price}}</li>
+                                                    <li><span class="fa-solid fa-phone"></span>{{$resturant->contact}}</li>
+                                                    <li><span class="fa-solid fa-globe"></span>{{$resturant->website}}</li>
+                                                </ul>
+                                            </div>
+                                            <div class="listing__item__text__info">
+                                                <!-- <div class="listing__item__text__info__left">
+                                                    <img src="{{asset('master/img/listing/list_small_icon-4.png')}}" alt="">
+                                                    <span>Shopping</span>
+                                                </div> -->
+                                                <div class="listing__item__text__info__right">
+                                                    <a class="text-dark" href="{{url('all-restaurant')}}/{{$resturant->slug}}">View Details</a></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                @endforeach
+                            </div>
+                        </div>
+                           
+                        <!-- End tab -- 1 -->
+                               
+                        <div class="tab-pane active" id="tabs-2" role="tabpanel">
+                            <div class="row">
+                                @foreach($hospitals as $hospital)
+                                <div class="col-lg-4 col-md-6">
+                                    <div class="listing__item">
+                                        <div class="listing__item__pic set-bg"
+                                            data-setbg="{{asset('master/img/listing/')}}/{{$hospital->photo}}">
+                                            <!-- <img src="{{asset('master/img/listing/list_icon-5.png')}}" alt=""> -->
+                                            <div class="listing__item__pic__tag hot_deal">{{$hospital->rating}}</div>
+                                            <!-- <div class="listing__item__pic__btns">
+                                                <a href="#"><span class="icon_zoom-in_alt"></span></a>
+                                                <a href="#"><span class="icon_heart_alt"></span></a>
+                                            </div> -->
+                                        </div>
+                                        <div class="listing__item__text">
+                                            <div class="listing__item__text__inside">
+                                                <h5>{{$hospital->name}}</h5>
+                                                <div class="listing__item__text__rating">
+                                                    <!-- <div class="listing__item__rating__star">
+                                                    {{$hospital->rating}} <span class="icon_star"></span>
+
+                                                    </div> -->
+
+                                                </div>    
+                                                <ul>
+                                                    <li><span class="fa-solid fa-location-dot"></span>{{$hospital->area}}</li>
+                                                    <li><span class="fa-regular fa-clock"></span>Open: {{$hospital->open}}am & close: {{$hospital->close}}pm</li>
+                                                    <li><span class="fa-solid fa-globe"></span>{{$hospital->website}}</li>
+                                                    <li><span class="fa-solid fa-phone"></span>{{$hospital->contact}}</li>
+                                                </ul>
+                                            </div>
+                                            <div class="listing__item__text__info">
+                                                <!-- <div class="listing__item__text__info__left">
+                                                    <img src="{{asset('master/img/listing/list_small_icon-4.png')}}" alt="">
+                                                    <span>Shopping</span>
+                                                </div> -->
+                                                <div class="listing__item__text__info__right"><a class="text-dark" href="{{url('all-hospital')}}/{{$hospital->slug}}">View Details</a></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                @endforeach
+                            </div>
+                        </div>
+
+                          <!-- End tab -- 2 -->
+                          <div class="tab-pane active" id="tabs-3" role="tabpanel">
+                            <div class="row">
+                                @foreach($schools as $school)
+                                <div class="col-lg-4 col-md-6">
+                                    <div class="listing__item">
+                                        <div class="listing__item__pic set-bg"
+                                            data-setbg="{{asset('master/img/listing/')}}/{{$school->photo}}">
+                                            <!-- <img src="{{asset('master/img/listing/list_icon-5.png')}}" alt=""> -->
+                                            <div class="listing__item__pic__tag hot_deal">{{$school->rating}}</div>
+                                            <!-- <div class="listing__item__pic__btns">
+                                                <a href="#"><span class="icon_zoom-in_alt"></span></a>
+                                                <a href="#"><span class="icon_heart_alt"></span></a>
+                                            </div> -->
+                                        </div>
+                                        <div class="listing__item__text">
+                                            <div class="listing__item__text__inside">
+                                                <h5>{{$school->name}}</h5>
+                                                <div class="listing__item__text__rating">
+                                                    <!-- <div class="listing__item__rating__star">
+                                                    {{$school->rating}} <span class="icon_star"></span>
+
+                                                    </div> -->
+
+                                                </div>    
+                                                <ul>
+                                                    <li><span class="fa-solid fa-location-dot"></span>{{$school->area}}</li>
+                                                    <li><span class="fa-regular fa-clock"></span>Open: {{$school->open}}am & close: {{$school->close}}pm</li>
+                                                    <li><span class="fa-solid fa-sterling-sign"></span>Fees: {{$school->fees}}</li>
+                                                    <li><span class="fa-solid fa-phone"></span>{{$school->contact}}</li>
+                                                    <li><span class="fa-solid fa-globe"></span>{{$school->website}}</li>
+                                                </ul>
+                                            </div>
+                                            <div class="listing__item__text__info">
+                                                <!-- <div class="listing__item__text__info__left">
+                                                    <img src="{{asset('master/img/listing/list_small_icon-4.png')}}" alt="">
+                                                    <span>Shopping</span>
+                                                </div> -->
+                                                <div class="listing__item__text__info__right"><a class="text-dark" href="{{url('all-school')}}/{{$school->slug}}">View Details</a></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                @endforeach
+                            </div>
+                        </div>
+
+                          <!-- End tab -- 3 -->
+                          <div class="tab-pane active" id="tabs-1" role="tabpanel">
+                            <div class="row">
+                                @foreach($beautys as $beauty)
+                                <div class="col-lg-4 col-md-6">
+                                    <div class="listing__item">
+                                        <div class="listing__item__pic set-bg"
+                                            data-setbg="{{asset('master/img/listing/')}}/{{$beauty->photo}}">
+                                            <!-- <img src="{{asset('master/img/listing/list_icon-5.png')}}" alt=""> -->
+                                            <div class="listing__item__pic__tag hot_deal">{{$beauty->rating}}</div>
+                                            <!-- <div class="listing__item__pic__btns">
+                                                <a href="#"><span class="icon_zoom-in_alt"></span></a>
+                                                <a href="#"><span class="icon_heart_alt"></span></a>
+                                            </div> -->
+                                        </div>
+                                        <div class="listing__item__text">
+                                            <div class="listing__item__text__inside">
+                                                <h5>{{$beauty->name}}</h5>
+                                                <div class="listing__item__text__rating">
+                                                    <!-- <div class="listing__item__rating__star">
+                                                    {{$beauty->rating}} <span class="icon_star"></span>
+
+                                                    </div> -->
+
+                                                </div>    
+                                                <ul>
+                                                    <li><span class="fa-solid fa-location-dot"></span>{{$beauty->area}}</li>
+                                                    <li><span class="fa-regular fa-clock"></span>Open: {{$beauty->open}}am & close: {{$beauty->close}}pm</li>
+                                                    <li><span class="fa-regular fa-calendar-days"></span>{{$beauty->years}} year's</li>
+                                                    <li><span class="fa-solid fa-phone"></span>{{$beauty->contact}}</li>
+                                                    <li><span class="fa-solid fa-globe"></span>{{$beauty->website}}</li>
+                                             
+                                                </ul>
+                                            </div>
+                                            <div class="listing__item__text__info">
+                                                <!-- <div class="listing__item__text__info__left">
+                                                    <img src="{{asset('master/img/listing/list_small_icon-4.png')}}" alt="">
+                                                    <span>Shopping</span>
+                                                </div> -->
+                                                <div class="listing__item__text__info__right"><a class="text-dark" href="{{url('beauty-details')}}/{{$beauty->slug}}">View Details</a></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                @endforeach
+                            </div>
+                        </div>
+                        
+                          <!-- End tab -- 4 -->
+                       <div class="tab-pane active" id="tabs-5" role="tabpanel">
+                            <div class="row">
+                                @foreach($hotels as $hotel)
+                                <div class="col-lg-4 col-md-6">
+                                    <div class="listing__item">
+                                        <div class="listing__item__pic set-bg"
+                                            data-setbg="{{asset('master/img/listing/')}}/{{$hotel->photo}}">
+                                            <!-- <img src="{{asset('master/img/listing/list_icon-5.png')}}" alt=""> -->
+                                            <div class="listing__item__pic__tag hot_deal">{{$hotel->rating}}</div>
+                                            <!-- <div class="listing__item__pic__btns">
+                                                <a href="#"><span class="icon_zoom-in_alt"></span></a>
+                                                <a href="#"><span class="icon_heart_alt"></span></a>
+                                            </div> -->
+                                        </div>
+                                        <div class="listing__item__text">
+                                            <div class="listing__item__text__inside">          
+                                                <h5>{{$hotel->name}}</h5>                        
+                                                <div class="listing__item__text__rating">             
+                                                    <!-- <div class="listing__item__rating__star">   
+                                                    {{$hotel->rating}} <span class="icon_star"></span>
+                                                </div> -->
+                                            </div>   
+                                                <ul>
+                                                    <li><span class="fa-solid fa-location-dot"></span>{{$hotel->area}}</li>
+                                                    <li><span class="fa-regular fa-clock"></span>{{$hotel->open}}am - {{$hotel->close}}pm</li>
+                                                    <li><span class="fa-solid fa-sterling-sign"></span>{{$hotel->price}}</li>
+                                                    <li><span class=""></span></li>
+                                                    <li><span class="fa-solid fa-globe"></span>{{$hotel->website}}</li>
+                                                </ul>   
+                                            </div>
+                                            <div class="listing__item__text__info">
+                                                <!-- <div class="listing__item__text__info__left">
+                                                    <img src="{{asset('master/img/listing/list_small_icon-4.png')}}" alt="">
+                                                    <span>Shopping</span>
+                                                </div> -->
+                                                <div class="listing__item__text__info__right"><a class="text-dark" href="{{url('all-hotel')}}/{{$hotel->slug}}">View Details</a></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                @endforeach
+                            </div>
+                        </div>
+
+                         
+                        
+                        <!-- End tab -- 5 -->
+                        <div class="tab-pane active" id="tabs-6" role="tabpanel">
+                            <div class="row">
+                                @foreach($shoppings as   $shopping)
+                                <div class="col-lg-4 col-md-6">
+                                    <div class="listing__item">
+                                        <div class="listing__item__pic set-bg"
+                                            data-setbg="{{asset('master/img/listing/')}}/{{$shopping->photo}}">
+                                            <!-- <img src="{{asset('master/img/listing/list_icon-5.png')}}" alt=""> -->
+                                            <div class="listing__item__pic__tag hot_deal">{{$shopping->rating}}</div>
+                                            <!-- <div class="listing__item__pic__btns">
+                                                <a href="#"><span class="icon_zoom-in_alt"></span></a>
+                                                <a href="#"><span class="icon_heart_alt"></span></a>
+                                            </div> -->
+                                        </div>
+                                        <div class="listing__item__text">
+                                            <div class="listing__item__text__inside">
+                                                <h5>{{$shopping->name}}</h5>
+                                                <div class="listing__item__text__rating">
+                                                    <!-- <div class="listing__item__rating__star">
+                                                    {{$shopping->rating}} <span class="icon_star"></span>
+
+                                                    </div> -->
+
+                                                </div>    
+                                                <ul>
+                                                    <li><span class="fa-solid fa-location-dot"></span>{{$shopping->area}}</li>
+                                                    <li><span class="fa-regular fa-clock"></span>Open: {{$shopping->open}}am & close: {{$shopping->close}}pm</li>
+                                                     <li><span class="fa-solid fa-globe"></span>{{$shopping->website}}</li>
+
+                                                </ul>
+                                            </div>
+                                            <div class="listing__item__text__info">
+                                                <!-- <div class="listing__item__text__info__left">
+                                                    <img src="{{asset('master/img/listing/list_small_icon-4.png')}}" alt="">
+                                                    <span>Shopping</span>
+                                                </div> -->
+                                                <div class="listing__item__text__info__right"><a class="text-dark" href="{{url('shopping-details')}}/{{$shopping->slug}}">Open Now</a></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                @endforeach
+                            </div>
+                        </div>   
+                        
+                          <!-- End tab -- 6 -->
+                    
+                    </div>
+                    <!-- <center><a class="btn btn-danger" href="{{url('fetch-hotel')}}">View More</a></center>  -->
+                </div>
+                
+            </div>
+        </div> 
+     
+    </section>
+    <!-- Most Search prayagraj Section End -->
