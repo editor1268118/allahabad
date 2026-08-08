@@ -31,15 +31,15 @@
 						</a>
 					</li>
 
-					<li class="sidebar-item {{ request()->is('view_gallery*') ? 'active' : '' }}">
-						<a class="sidebar-link" href="{{url('view_gallery')}}">
+					<li class="sidebar-item {{ request()->is('admin/media-library*') ? 'active' : '' }}">
+						<a class="sidebar-link" href="{{route('admin.media-library.index')}}">
 							<i class="align-middle" data-feather="image"></i> <span class="align-middle">Media Library</span>
 						</a>
 					</li>
 
-					<li class="sidebar-item {{ request()->is('admin/kumbh*') ? 'active' : '' }}">
-						<a class="sidebar-link" href="{{url('admin/kumbh')}}">
-							<i class="align-middle" data-feather="star"></i> <span class="align-middle">Events (Kumbh)</span>
+					<li class="sidebar-item {{ request()->is('admin/events*') ? 'active' : '' }}">
+						<a class="sidebar-link" href="{{route('admin.events.index')}}">
+							<i class="align-middle" data-feather="calendar"></i> <span class="align-middle">Events</span>
 						</a>
 					</li>
 

@@ -71,7 +71,7 @@
                                                 <div class="mb-3">
                                                     <label class="form-label">About</label>
                                                     <!--<input type="text" name="about" class="form-control" value="{{$hotel->about}}">-->
-                                                    <textarea id="summernote" name="about">{{$hotel->about}}</textarea>
+                                                    <textarea id="summernote" name="about" class="form-control rich-editor" rows="8">{{$hotel->about}}</textarea>
                                                    
                                                     
                                                 </div>

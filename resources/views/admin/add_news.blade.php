@@ -56,7 +56,7 @@
 
                                                 <div class="mb-3">
                                                     <label class="form-label">Description</label>
-                                                     <textarea id="summernote" name="description"></textarea>
+                                                     <textarea id="summernote" name="description" class="form-control rich-editor" rows="8"></textarea>
                                                 </div>
 
                                               

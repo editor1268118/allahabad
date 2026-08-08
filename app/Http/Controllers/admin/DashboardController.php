@@ -10,6 +10,7 @@ use App\Models\Category;
 use App\Models\NightMarket;
 use App\Models\NewsCategory;
 use App\Models\News;
+use App\Models\Gallery;
 use Illuminate\Support\Str;
 use App\Models\Kumbh;
 use App\Models\Contact;
@@ -41,6 +42,37 @@ class DashboardController extends Controller
             ->get();
 
         return view('admin.index', compact('kpis', 'recent_claims', 'recent_leads'));
+    }
+
+    public function upload_editor_media(Request $request)
+    {
+        $request->validate([
+            'upload' => 'required|file|mimes:jpg,jpeg,png,gif,webp,pdf,doc,docx,xls,xlsx,ppt,pptx,mp4,webm,mp3,wav|max:20480',
+        ]);
+
+        $file = $request->file('upload');
+        $extension = $file->getClientOriginalExtension();
+        $filename = Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME));
+        $filename = ($filename ?: 'media') . '-' . now()->format('YmdHis') . '-' . Str::random(6) . '.' . $extension;
+        $isImage = Str::startsWith($file->getMimeType(), 'image/');
+        $folder = $isImage ? 'gallery' : 'editor-media';
+        $path = $file->storeAs($folder, $filename, 'public');
+        $url = asset('storage/' . $path);
+
+        if ($isImage) {
+            Gallery::create([
+                'name' => pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME),
+                'about' => 'Uploaded from rich text editor',
+                'user' => optional(auth()->user())->email ?? 'Admin',
+                'photo' => $filename,
+            ]);
+        }
+
+        return response()->json([
+            'url' => $url,
+            'uploaded' => true,
+            'fileName' => $filename,
+        ]);
     }
 
     /* List Views */
@@ -317,7 +349,76 @@ class DashboardController extends Controller
     }
 
     /* Kumbh Management */
+    public function view_gallery()
+    {
+        return view('admin/view_gallery', ["galleries" => Gallery::orderBy('id', 'desc')->get()]);
+    }
+
+    public function media_library()
+    {
+        return $this->view_gallery();
+    }
+
+    public function events()
+    {
+        return view('admin/events', [
+            "kumbhCount" => Kumbh::count(),
+            "latestKumbhs" => Kumbh::orderBy('id', 'desc')->take(5)->get(),
+        ]);
+    }
+
     public function admin_kumbh(){
-        return view('admin/kumbh_view', ["kumbhs" => Kumbh::all()]);
+        return view('admin/admin_kumbh', ["kumbhs" => Kumbh::orderBy('id', 'desc')->get()]);
+    }
+
+    public function add_kumbh(Request $request)
+    {
+        if ($request->method() === 'POST') {
+            $data = $request->except('_token');
+
+            foreach (['photo1', 'photo2', 'photo3', 'photo4', 'photo5', 'banner'] as $field) {
+                if ($request->hasFile($field)) {
+                    $data[$field] = pathinfo($request->file($field)->store('public/kumbh'))['basename'];
+                }
+            }
+
+            $data['slug'] = $request->input('slug') ?: Str::slug($request->input('name'));
+
+            Kumbh::create($data);
+
+            return redirect('admin/events/kumbh')->with('success', 'Kumbh event created successfully.');
+        }
+
+        return view('admin/add_kumbh');
+    }
+
+    public function edit_kumbh(Request $request, $id)
+    {
+        $kumbh = Kumbh::findOrFail($id);
+
+        if ($request->method() === 'POST') {
+            $data = $request->except('_token');
+
+            foreach (['photo1', 'photo2', 'photo3', 'photo4', 'photo5', 'banner'] as $field) {
+                if ($request->hasFile($field)) {
+                    $data[$field] = pathinfo($request->file($field)->store('public/kumbh'))['basename'];
+                }
+            }
+
+            $data['slug'] = $request->input('slug') ?: Str::slug($request->input('name'));
+
+            $kumbh->update($data);
+
+            return redirect('admin/events/kumbh')->with('success', 'Kumbh event updated successfully.');
+        }
+
+        return view('admin/edit_kumbh', compact('kumbh'));
+    }
+
+    public function delete_kumbh(Request $request)
+    {
+        Kumbh::findOrFail($request->id)->delete();
+
+        return redirect()->back()->with('success', 'Kumbh event deleted successfully.');
     }
 }

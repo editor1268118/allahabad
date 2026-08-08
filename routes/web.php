@@ -96,8 +96,8 @@ Route::post('claim-business/{id}', [BusinessListingController::class, 'claim_bus
 Route::get('nights',[HomeController::class,'fetch_night']);
 
 
-// khumbh mela
-Route::any('khumbh-mela-2025',[HomeController::class,'khumbh_mela']);
+// Kumbh Mela landing page
+Route::redirect('khumbh-mela-2025', 'kumbh-mela', 301);
 // kumbh mela fetch
 Route::any('kumbh-mela',[HomeController::class,'kumbh_detail_fetch']);
 
@@ -115,6 +115,7 @@ Route::any('profile',[AuthController::class,'profile'])->middleware('auth');
 
 
 Route::get('admin/dashboard',[DashboardController::class,'index'])->middleware('auth')->name('admin.dashboard');
+Route::post('admin/editor/media/upload',[DashboardController::class,'upload_editor_media'])->middleware('auth')->name('admin.editor.media.upload');
 Route::get('hotel',[DashboardController::class,'hotel'])->middleware('auth');
 Route::get('place',[DashboardController::class,'place'])->middleware('auth');
 Route::get('restaurant',[DashboardController::class,'restaurant'])->middleware('auth');
@@ -122,7 +123,8 @@ Route::get('hospital',[DashboardController::class,'hospital'])->middleware('auth
 Route::get('school',[DashboardController::class,'school'])->middleware('auth');
 Route::get('shopping',[DashboardController::class,'shopping'])->middleware('auth');
 Route::get('admin/beauty',[DashboardController::class,'beauty'])->middleware('auth');
-Route::get('view_gallery',[DashboardController::class,'view_gallery'])->middleware('auth');
+Route::get('admin/media-library',[DashboardController::class,'media_library'])->middleware('auth')->name('admin.media-library.index');
+Route::redirect('view_gallery', 'admin/media-library', 301)->middleware('auth');
 Route::get('night-view',[DashboardController::class,'night_view'])->middleware('auth');
 Route::get('temple-view',[DashboardController::class,'temple_view']);
 
@@ -229,10 +231,14 @@ Route::any('inbox',[HomeController::class,'inbox']);
 Route::get('tourist-place-varanasi',[VaranasiController::class,'varanasi']);
 
 // kumbh
-Route::get("admin/kumbh",[DashboardController::class,'admin_kumbh']);
-Route::any("admin/add_kumbh",[DashboardController::class,'add_kumbh']);
-Route::any("admin/edit_kumbh/{id}",[DashboardController::class,'edit_kumbh']);
-Route::any("admin/delete_kumbh",[DashboardController::class,'delete_kumbh']);
+Route::get("admin/events", [DashboardController::class, 'events'])->middleware('auth')->name('admin.events.index');
+Route::get("admin/events/kumbh",[DashboardController::class,'admin_kumbh'])->middleware('auth')->name('admin.events.kumbh.index');
+Route::any("admin/events/kumbh/create",[DashboardController::class,'add_kumbh'])->middleware('auth')->name('admin.events.kumbh.create');
+Route::any("admin/events/kumbh/{id}/edit",[DashboardController::class,'edit_kumbh'])->middleware('auth')->name('admin.events.kumbh.edit');
+Route::any("admin/events/kumbh/delete",[DashboardController::class,'delete_kumbh'])->middleware('auth')->name('admin.events.kumbh.delete');
+Route::redirect("admin/kumbh", "admin/events/kumbh", 301);
+Route::redirect("admin/add_kumbh", "admin/events/kumbh/create", 301);
+Route::redirect("admin/edit_kumbh/{id}", "admin/events/kumbh/{id}/edit", 301);
 Route::get("admin/contact-messages", [DashboardController::class, 'contact_messages'])->middleware('auth');
 Route::get("admin/view-message/{id}", [DashboardController::class, 'view_message'])->middleware('auth');
 Route::post("admin/reply-message/{id}", [DashboardController::class, 'reply_message'])->middleware('auth');

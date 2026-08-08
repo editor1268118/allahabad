@@ -3,8 +3,6 @@
 
 <head>
 	@include('admin/links')
-    <!-- Include CKEditor -->
-    <script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
     <style>
         .ck-editor__editable_inline {
             min-height: 400px;
@@ -43,7 +41,7 @@
                                         
                                         <div class="mb-3">
                                             <label class="form-label">Page Content</label>
-                                            <textarea name="content" id="editor">{{ $page->content }}</textarea>
+                                            <textarea name="content" id="editor" class="rich-editor">{{ $page->content }}</textarea>
                                         </div>
                                         
                                         <button type="submit" class="btn btn-primary">Save Changes</button>
@@ -61,14 +59,6 @@
 	</div>
 
 	@include('admin/scripts')
-    
-    <script>
-        ClassicEditor
-            .create(document.querySelector('#editor'))
-            .catch(error => {
-                console.error(error);
-            });
-    </script>
 </body>
 
 </html>

@@ -12,6 +12,8 @@ use App\Models\Inbox;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Models\Kumbh;
+use App\Models\Page;
+use Illuminate\Support\Facades\Schema;
 
 class HomeController extends Controller
 {
@@ -445,9 +447,21 @@ class HomeController extends Controller
     
     
        public function kumbh_detail_fetch(){
-        $kumbhs = Kumbh::all();
-        $data = ["kumbhs"=>$kumbhs];
-        return view("kumbh_detail_fetch",$data);
+        $page = Page::where('slug', 'kumbh-mela')->first();
+        $kumbhs = Kumbh::query()
+            ->when(Schema::hasColumn('kumbh', 'status'), fn ($query) => $query->where('status', 'published'))
+            ->orderBy('id', 'desc')
+            ->paginate(9);
+
+        $data = [
+            "page" => $page,
+            "kumbhs" => $kumbhs,
+            "seo_title" => "Kumbh Mela Guide: Prayagraj, Haridwar, Nashik, Ujjain Events & Travel",
+            "seo_description" => "Explore Kumbh Mela, its four sacred host cities, Prayagraj Sangam significance, travel guidance, and dynamically updated Kumbh event listings.",
+            "seo_keywords" => "Kumbh Mela, Prayagraj Kumbh, Haridwar Kumbh, Nashik Kumbh, Ujjain Kumbh, Sangam Prayagraj, Kumbh events",
+        ];
+
+        return view("kumbh_mela",$data);
     }
 
 

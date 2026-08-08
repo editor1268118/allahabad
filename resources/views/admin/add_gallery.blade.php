@@ -40,7 +40,7 @@
 
                                                 <div class="mb-3">
                                                     <label class="form-label">About</label>
-                                                    <input type="text" name="about" class="form-control">
+                                                    <textarea name="about" class="form-control rich-editor" rows="6"></textarea>
                                                 </div>
 
                                                 <div class="mb-3">

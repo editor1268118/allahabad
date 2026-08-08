@@ -57,8 +57,7 @@
 
                                                 <div class="mb-3">
                                                     <label class="form-label">Description</label>
-                                                    <input type="text" name="description" class="form-control"
-                                                        value="{{$new->description}}">
+                                                    <textarea name="description" class="form-control rich-editor" rows="8">{{$new->description}}</textarea>
                                                 </div>
 
                                                 <button type="submit" class="btn btn-primary">Submit</button>

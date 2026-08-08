@@ -4,15 +4,6 @@
 <head>
     <title>Kumbh</title>
     @include('admin/links')
-    <!-- include libraries(jQuery, bootstrap) -->
-<link href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" rel="stylesheet">
-
-<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
-
-
-<!-- include summernote css/js -->
-<link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.css" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.js"></script>
 </head>
 
 <body>
@@ -24,7 +15,7 @@
             <main class="content">
                 <div class="container-fluid p-0">
 
-                    <h1 class="h3 mb-3">Add kumbh</h1>
+                    <h1 class="h3 mb-3">Create Kumbh Event</h1>
 
                     <div class="row">
                         <div class="col-12">
@@ -36,7 +27,7 @@
                                     <h5 class="card-title mb-0">Latest Projects</h5>
 								</div> -->
 
-                                            <form action="{{url('admin/add_kumbh')}}" method="POST" enctype="multipart/form-data">
+                                            <form action="{{route('admin.events.kumbh.create')}}" method="POST" enctype="multipart/form-data">
                                                 @csrf
                                                 <div class="mb-3">
                                                     <label class="form-label">Name</label>
@@ -46,7 +37,7 @@
                                                 <div class="mb-3">
                                                     <label class="form-label">Description</label>
                                                     <!--<input type="text" name="about" class="form-control">-->
-                                                   <textarea id="summernote" name="description"></textarea>
+                                                   <textarea id="summernote" name="description" class="form-control rich-editor" rows="8"></textarea>
                                                 </div>
                                         
 
@@ -148,6 +139,14 @@
                                                 <div class="mb-3">
                                                     <label class="form-label">slug</label>
                                                     <input type="text" name="slug" class="form-control">
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label class="form-label">Status</label>
+                                                    <select name="status" class="form-control">
+                                                        <option value="published" selected>Published</option>
+                                                        <option value="draft">Draft</option>
+                                                    </select>
                                                 </div>
                                                
                                                 <button type="submit" class="btn btn-primary">Submit</button>

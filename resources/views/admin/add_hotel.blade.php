@@ -3,15 +3,6 @@
 
 <head>
     @include('admin/links')
-    <!-- include libraries(jQuery, bootstrap) -->
-<link href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" rel="stylesheet">
-
-<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
-
-
-<!-- include summernote css/js -->
-<link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.css" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.js"></script>
 </head>
 
 <body>
@@ -80,7 +71,7 @@
                                                 <div class="mb-3">
                                                     <label class="form-label">About</label>
                                                     <!--<input type="text" name="about" class="form-control">-->
-                                                   <textarea id="summernote" name="about"></textarea>
+                                                   <textarea id="summernote" name="about" class="form-control rich-editor" rows="8"></textarea>
                                                 </div>
                                         
  

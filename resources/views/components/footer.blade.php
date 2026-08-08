@@ -9,6 +9,7 @@
       <ul>
         <li><a href="{{ url('contact') }}">About Us</a></li>
         <li><a href="{{ url('blogs') }}">Blog</a></li>
+        <li><a href="{{ url('kumbh-mela') }}">Kumbh Mela</a></li>
         <li><a href="{{ url('contact') }}">Contact</a></li>
       </ul>
     </div>

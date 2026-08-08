@@ -13,8 +13,8 @@
 
 			<main class="content">
 				<div class="container-fluid p-0">  
-				<a class="btn btn-info float-end" href="{{url('admin/add_kumbh')}}">Add Kumbh</a>
-					<h1 class="h3 mb-3">Hotel</h1>
+				<a class="btn btn-info float-end" href="{{route('admin.events.kumbh.create')}}">Create Kumbh Event</a>
+					<h1 class="h3 mb-3">Kumbh Events</h1>
 			
 
 					<div class="row">
@@ -43,13 +43,13 @@
 										@foreach($kumbhs as $kumbh)  
 										<tr>
 										<td>{{$kumbh->id}}</td>
-										<td class="d-none d-xl-table-cell"><img class="img-fluid" src="{{asset('storage/hotel')}}/" alt=""></td>
+										<td class="d-none d-xl-table-cell"><img class="img-fluid" style="max-width:80px" src="{{asset('storage/kumbh')}}/{{$kumbh->photo1}}" alt="{{$kumbh->name}}"></td>
 											<td>{{$kumbh->name}}</td>
 											<td class="d-none d-xl-table-cell">{{$kumbh->contact}}</td>
 											<td class="d-none d-xl-table-cell">{{$kumbh->website}}</td>
 											<td><span class="badge bg-success">{{$kumbh->eye}}</span></td>
-											<td><a class="btn btn-success btn-sm"  href="{{url('admin/edit_kumbh')}}/{{$kumbh->id}}">Edit</a>
-											<form action="{{url('admin/delete_kumbh')}}" method="POST" onclick="return confirm('Are u sure u want delete this data?')">
+											<td><a class="btn btn-success btn-sm"  href="{{route('admin.events.kumbh.edit', $kumbh->id)}}">Edit</a>
+											<form action="{{route('admin.events.kumbh.delete')}}" method="POST" onclick="return confirm('Are u sure u want delete this data?')">
 												@csrf
 												<input type="hidden" name="id" value="{{$kumbh->id}}">
 												<button type="submit" class="btn btn-sm btn-danger">Delete</button>

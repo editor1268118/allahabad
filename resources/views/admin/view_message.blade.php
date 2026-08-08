@@ -47,7 +47,7 @@
                                         @csrf
                                         <div class="mb-3">
                                             <label class="form-label">Your Reply</label>
-                                            <textarea name="reply" id="summernote" class="form-control" rows="10" placeholder="Type your reply here..." required></textarea>
+                    <textarea name="reply" id="summernote" class="form-control rich-editor" rows="10" placeholder="Type your reply here..." required></textarea>
                                         </div>
                                         <button type="submit" class="btn btn-success">Send Reply</button>
                                         <a href="{{ url('admin/contact-messages') }}" class="btn btn-secondary">Back</a>

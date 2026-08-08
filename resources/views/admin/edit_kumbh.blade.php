@@ -4,15 +4,6 @@
 <head>
     <title>Edit Kumbh</title>
     @include('admin/links')
-    <!-- include libraries(jQuery, bootstrap) -->
-<link href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" rel="stylesheet">
-
-<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
-
-
-<!-- include summernote css/js -->
-<link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.css" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.js"></script>
 </head>
 
 <body>
@@ -46,7 +37,7 @@
                                                 <div class="mb-3">
                                                     <label class="form-label">Description</label>
                                                     <!--<input type="text" name="about" class="form-control">-->
-                                                   <textarea id="summernote" name="description">{{$kumbh->description}}</textarea>
+                                                   <textarea id="summernote" name="description" class="form-control rich-editor" rows="8">{{$kumbh->description}}</textarea>
                                                 </div>
                                         
 
@@ -145,6 +136,14 @@
                                                 <div class="mb-3">
                                                     <label class="form-label">slug</label>
                                                     <input type="text" name="slug" class="form-control" value="{{$kumbh->slug}}">
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label class="form-label">Status</label>
+                                                    <select name="status" class="form-control">
+                                                        <option value="published" @selected(($kumbh->status ?? 'published') === 'published')>Published</option>
+                                                        <option value="draft" @selected(($kumbh->status ?? 'published') === 'draft')>Draft</option>
+                                                    </select>
                                                 </div>
                                                
                                                 <button type="submit" class="btn btn-primary">Submit</button>
