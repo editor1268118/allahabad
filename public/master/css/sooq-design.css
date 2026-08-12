@@ -311,7 +311,19 @@ header.findlocal-header {
 .cat-icon {
     width: 48px; height: 48px; border-radius: 12px;
     display: flex; align-items: center; justify-content: center;
+    background: var(--cat-bg, #f8fafc);
+    color: var(--cat-color, var(--red));
     font-size: 22px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.65);
+    transition: all 0.18s ease;
+}
+.cat-card:hover .cat-icon {
+    background: var(--cat-color, var(--red));
+    color: var(--white);
+    transform: scale(1.06);
+}
+.cat-icon i {
+    line-height: 1;
 }
 .cat-name { 
     font-size: 13px; font-weight: 800; color: var(--ink); line-height: 1.2;
@@ -584,8 +596,8 @@ footer.findlocal-footer {
 .category-icon-alt {
     width: 64px;
     height: 64px;
-    background: var(--red-light);
-    color: var(--red);
+    background: var(--cat-bg, var(--red-light));
+    color: var(--cat-color, var(--red));
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -593,8 +605,11 @@ footer.findlocal-footer {
     font-size: 1.5rem;
 }
 .category-card-alt:hover .category-icon-alt {
-    background: var(--red);
+    background: var(--cat-color, var(--red));
     color: var(--white);
+}
+.category-icon-alt i {
+    line-height: 1;
 }
 
 /* Common Section Titles */

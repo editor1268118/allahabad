@@ -108,7 +108,7 @@
     <a href="{{ url('all-services') }}" class="see-all">View all categories →</a>
   </div>
   <div class="cat-grid">
-    @php
+    {{--
         $catIcons = [
             'Hotels' => ['icon' => '🏨', 'bg' => '#eff6ff'],
             'Restaurants' => ['icon' => '🍽️', 'bg' => '#fff0f0'],
@@ -129,13 +129,13 @@
             'Legal' => ['icon' => '⚖️', 'bg' => '#f0fdf4'],
             'Real Estate' => ['icon' => '🏠', 'bg' => '#f0fdf4']
         ];
-    @endphp
+    --}}
     @foreach($categories->take(18) as $cat)
     <a href="{{ url('service-category/'.$cat->slug) }}" class="cat-card">
-        <div class="cat-icon" style="background: {{ $catIcons[$cat->name]['bg'] ?? '#f8fafc' }}">
+        <x-category-icon :category="$cat" class="cat-icon" /> {{--
             {{ $catIcons[$cat->name]['icon'] ?? '🏢' }}
         </div>
-        <div class="cat-name">{{ $cat->name }}</div>
+        --}} <div class="cat-name">{{ $cat->name }}</div>
     </a>
     @endforeach
   </div>

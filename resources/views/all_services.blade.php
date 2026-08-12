@@ -45,27 +45,7 @@
             @foreach($categories as $category)
                 <div class="col-lg-3 col-md-4 col-sm-6 category-item" data-name="{{ strtolower($category->name) }}">
                     <a href="{{ url('service-category/' . $category->slug) }}" class="category-card-alt h-100">
-                        <div class="category-icon-alt">
-                            @if(stripos($category->name, 'hospital') !== false || stripos($category->name, 'clinic') !== false)
-                                <i class="fa fa-hospital-o"></i>
-                            @elseif(stripos($category->name, 'hotel') !== false)
-                                <i class="fa fa-bed"></i>
-                            @elseif(stripos($category->name, 'restaurant') !== false || stripos($category->name, 'food') !== false)
-                                <i class="fa fa-cutlery"></i>
-                            @elseif(stripos($category->name, 'school') !== false || stripos($category->name, 'education') !== false)
-                                <i class="fa fa-graduation-cap"></i>
-                            @elseif(stripos($category->name, 'shop') !== false || stripos($category->name, 'store') !== false)
-                                <i class="fa fa-shopping-bag"></i>
-                            @elseif(stripos($category->name, 'beauty') !== false || stripos($category->name, 'salon') !== false)
-                                <i class="fa fa-scissors"></i>
-                            @elseif(stripos($category->name, 'travel') !== false || stripos($category->name, 'tour') !== false)
-                                <i class="fa fa-plane"></i>
-                            @elseif(stripos($category->name, 'car') !== false || stripos($category->name, 'auto') !== false)
-                                <i class="fa fa-car"></i>
-                            @else
-                                <i class="fa fa-building-o"></i>
-                            @endif
-                        </div>
+                        <x-category-icon :category="$category" class="category-icon-alt" />
                         <h3 class="section-title-alt">{{ $category->name }}</h3>
                         <div class="lc-tag" style="background: var(--red-light); color: var(--red); border-color: var(--red-light); margin-top: auto;">
                             {{ $category->listings_count ?? 0 }} Listings
